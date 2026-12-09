@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Post Explorer</title>
+    <meta name="description"
+        content="Read posts and click to see comments. One hundred stories, each with its own conversation.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Top bar -->
+    <nav class="masthead" id="ui-masthead" aria-label="Main">
+        <a class="brand" href="#top">
+            <span class="brand__mark" aria-hidden="true">B</span>
+            <span class="brand__name">Blog Post Explorer</span>
+        </a>
+        <div class="masthead__links">
+            <a href="#fresh">Fresh reads</a>
+            <a href="#latest">Latest stories</a>
+            <a href="#more">More stories</a>
+            <a class="btn btn--light btn--small" href="#spotlight">Start reading</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero" id="top">
+        <div class="hero__inner">
+            <div class="hero__copy">
+                <span class="eyebrow eyebrow--light">The reading room &middot; 100 stories</span>
+                <h1>Blog Post <em>Explorer</em></h1>
+                <p class="hero__lead">Read posts and click to see comments. One hundred stories, each with its own
+                    conversation &mdash; browse at your own pace.</p>
+
+                <div class="hero__actions">
+                    <a class="btn btn--accent" href="#spotlight">Start reading <span class="btn__arrow"
+                            aria-hidden="true">&darr;</span></a>
+                    <span class="hero__hint"><span class="pulse" aria-hidden="true"></span>Loaded live from the
+                        API</span>
+                </div>
+
+                <!-- ui.js counts these numbers up on every page load -->
+                <dl class="hero__stats">
+                    <div>
+                        <dt><span data-count="100" aria-hidden="true">100</span><span class="sr-only">100</span></dt>
+                        <dd>Stories</dd>
+                    </div>
+                    <div>
+                        <dt><span data-count="500" aria-hidden="true">500</span><span class="sr-only">500</span></dt>
+                        <dd>Comments</dd>
+                    </div>
+                    <div>
+                        <dt><span data-count="10" aria-hidden="true">10</span><span class="sr-only">10</span></dt>
+                        <dd>Topics</dd>
+                    </div>
+                </dl>
+            </div>
+
+            <div class="hero__art" aria-hidden="true">
+                <figure class="hero__photo hero__photo--main">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=880&h=1040&q=70"
+                        width="880" height="1040" alt="" fetchpriority="high">
+                </figure>
+                <figure class="hero__photo hero__photo--side">
+                    <img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=560&h=420&q=70"
+                        width="560" height="420" alt="">
+                </figure>
+                <div class="hero__chip">
+                    <span class="hero__chip-avatars"><i></i><i></i><i></i></span>
+                    <span><strong>5 comments</strong> on every story</span>
+                </div>
+                <span class="hero__stamp">No. 001 &ndash; 100</span>
+            </div>
+        </div>
+
+        <!-- Moving topics line. The second list is a copy that makes the loop seamless. -->
+        <div class="topics" aria-label="Topics">
+            <div class="topics__track">
+                <ul>
+                    <li>Technology</li>
+                    <li>Design</li>
+                    <li>Travel</li>
+                    <li>Nature</li>
+                    <li>Business</li>
+                    <li>Food</li>
+                    <li>Wellness</li>
+                    <li>Science</li>
+                    <li>Culture</li>
+                    <li>Cities</li>
+                </ul>
+                <ul aria-hidden="true">
+                    <li>Technology</li>
+                    <li>Design</li>
+                    <li>Travel</li>
+                    <li>Nature</li>
+                    <li>Business</li>
+                    <li>Food</li>
+                    <li>Wellness</li>
+                    <li>Science</li>
+                    <li>Culture</li>
+                    <li>Cities</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="stories" id="stories" data-state="loading">
+        <div class="wrap status-zone">
+            <p id="posts-loading">Loading posts...</p>
+
+            <!-- Shown by ui.js while the posts are loading -->
+            <div class="skeleton-grid" aria-hidden="true">
+                <div class="skeleton skeleton--wide"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+            </div>
+
+            <!-- Shown by ui.js if the posts fail to load -->
+            <div class="error-panel" id="ui-error" hidden>
+                <h3>We couldn&rsquo;t load the stories</h3>
+                <p>Check your connection and try again.</p>
+                <button type="button" class="btn btn--dark" id="ui-retry">Try again</button>
+            </div>
+        </div>
+
+        <!-- Posts are added here by JS -->
+        <section id="posts-container"></section>
+
+        <!-- Load more (controlled by ui.js) -->
+        <div class="wrap">
+            <div class="pager" id="ui-pager" hidden>
+                <div class="pager__track" aria-hidden="true"><span class="pager__bar" id="ui-progress"></span></div>
+                <p class="pager__label" id="ui-pager-label"></p>
+                <button type="button" class="btn btn--dark" id="ui-load-more">Load more posts <span class="btn__arrow"
+                        aria-hidden="true">&darr;</span></button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer" id="about">
+        <div class="footer__inner">
+            <div>
+                <a class="brand" href="#top">
+                    <span class="brand__mark" aria-hidden="true">B</span>
+                    <span class="brand__name">Blog Post Explorer</span>
+                </a>
+                <p class="footer__text">A small reading room for browsing posts and the conversations around them.</p>
+            </div>
+            <p class="footer__note">Posts and comments are loaded live from JSONPlaceholder. Photography from Unsplash.
+            </p>
+        </div>
+    </footer>
+
+    <button type="button" class="to-top" id="ui-top" aria-label="Back to top" hidden>&uarr;</button>
+
+    <script src="script.js"></script>
+    <script src="ui.js"></script>
+</body>
+
+</html>
